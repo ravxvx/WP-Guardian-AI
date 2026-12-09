@@ -3,7 +3,7 @@
  * Plugin Name:       SmartSite Guardian – Security Scanner & Health Check
  * Plugin URI:        https://github.com/ravxvx/WP-Guardian-AI
  * Description:       Security scanner and health check: vulnerability alerts, file change detection, core checksums, SSL and email DNS checks, security score and reports.
- * Version:           1.1.0
+ * Version:           1.1.1
  * Requires at least: 6.5
  * Requires PHP:      8.1
  * Author:            SmartSite.ie
@@ -19,7 +19,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'SMARTSITE_GUARDIAN_VERSION', '1.1.0' );
+define( 'SMARTSITE_GUARDIAN_VERSION', '1.1.1' );
 define( 'SMARTSITE_GUARDIAN_FILE', __FILE__ );
 define( 'SMARTSITE_GUARDIAN_PATH', plugin_dir_path( __FILE__ ) );
 define( 'SMARTSITE_GUARDIAN_URL', plugin_dir_url( __FILE__ ) );

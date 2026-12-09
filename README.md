@@ -2,7 +2,7 @@
 
 **Free, privacy-first WordPress security health checks by [SmartSite.ie](https://smartsite.ie/).**
 
-Version: 1.1.0 · License: GPL-2.0-or-later · Requires WordPress 6.5+ and PHP 8.1+
+Version: 1.1.1 · License: GPL-2.0-or-later · Requires WordPress 6.5+ and PHP 8.1+
 
 ## Modules
 - **Security Dashboard:** latest score, items to review and scan history.
