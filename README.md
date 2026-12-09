@@ -20,7 +20,7 @@ Upload the plugin ZIP through **WordPress → Plugins → Add New Plugin → Upl
 ## Important limitations
 This is a diagnostic tool, not a malware scanner, firewall, penetration test or guarantee of security. Heuristic file checks can produce false positives. A file hash change may be a legitimate update. DKIM checks use common selectors only. SSL and DNS results depend on hosting/network capabilities. WP-Cron is traffic-driven unless a real server cron is configured.
 
-The optional WPVulnerability service is independent of SmartSite. When enabled, component slugs are sent to its public API; installed versions are compared locally. The service may see the connecting server IP. No site URL, content, credentials or installed versions are intentionally sent. Results may contain errors or omissions. The initial release does not include automatic malware removal, quarantine, automatic hardening changes, cloud dashboard or generative AI API.
+The optional WPVulnerability service is independent of SmartSite. When enabled, plugin/theme slugs and the WordPress core version are sent to its public API; plugin/theme versions are compared locally. The service may see the connecting server IP. No site URL, content or credentials are intentionally sent. Results may contain errors or omissions. The initial release does not include automatic malware removal, quarantine, automatic hardening changes, cloud dashboard or generative AI API.
 
 ## Privacy
 Findings are stored in the site's own database. WordPress core version checks contact api.wordpress.org; SSL and DNS checks query the site's host and DNS records. Findings are not transmitted to SmartSite.
