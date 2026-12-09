@@ -1,6 +1,5 @@
 <?php
 if ( ! defined( 'ABSPATH' ) ) { exit; }
-
 class SGA_Activator {
 	public static function activate() {
 		global $wpdb;
@@ -27,15 +26,10 @@ class SGA_Activator {
 			PRIMARY KEY  (id),
 			UNIQUE KEY file_path (file_path(191))
 		) {$charset};";
-		dbDelta( $sql_scans );
-		dbDelta( $sql_hashes );
-		if ( false === get_option( 'sga_settings' ) ) {
-			add_option( 'sga_settings', array(
-				'retention_days' => 30,
-				'email_notifications' => 0,
-				'scan_schedule' => 'off',
-				'notification_email' => get_option( 'admin_email' ),
-			) );
+		dbDelta($sql_scans); dbDelta($sql_hashes);
+		if(false===get_option('sga_settings')){
+			add_option('sga_settings',array('retention_days'=>30,'email_notifications'=>0,'scan_schedule'=>'off','notification_email'=>get_option('admin_email')));
 		}
+		update_option('sga_db_version',SGA_VERSION);
 	}
 }
