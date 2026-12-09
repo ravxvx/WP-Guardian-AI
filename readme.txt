@@ -1,41 +1,46 @@
 === SmartSite WP Guardian AI ===
 Contributors: smartsite
-Tags: security, scanner, health-check, monitoring, privacy
+Tags: security, scanner, health-check, monitoring, privacy, file-integrity
 Requires at least: 6.5
-Tested up to: 6.8
+Tested up to: 7.1
 Requires PHP: 8.1
 Stable tag: 1.0.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
-A privacy-first WordPress security health scanner with local checks, findings and a security score.
+A privacy-first WordPress security health scanner with file integrity, SSL/DNS monitoring, reports and notifications.
 
 == Description ==
-SmartSite WP Guardian AI performs basic diagnostic checks for WordPress administrators.
 
-Features:
-* WordPress core version check (best-effort remote comparison).
-* PHP version check.
-* WP_DEBUG and dashboard file-editor checks.
-* HTTPS configuration check.
-* XML-RPC filter status check.
-* Administrator account count.
-* Plugin and theme update checks.
-* Basic uploads directory index-file check.
-* Security score and scan history.
-* Local findings and recommendations.
+Modules:
+* Security dashboard with score, findings and scan history.
+* Security checks for WordPress version, PHP, WP_DEBUG, dashboard file editor, HTTPS, XML-RPC, administrator accounts, plugin/theme updates, wp-config permissions and automatic update settings.
+* Core file checksum verification using available official WordPress checksums.
+* Bounded heuristic inspection of PHP files in uploads.
+* SHA-256 baseline for up to 1,500 plugin/theme files per scan.
+* TLS certificate verification and expiry check.
+* SPF and DMARC checks and DKIM lookup for common selectors.
+* Security hardening recommendations.
+* Downloadable HTML reports, printable to PDF through the browser.
+* Optional daily/weekly scheduled scans and email notifications.
 
 == Important limitations ==
-This is an initial diagnostic release. It is not a malware scanner, firewall, vulnerability database, penetration-testing tool or guarantee of security. It does not inspect every file or database record. The HTTPS check may need interpretation behind reverse proxies. The uploads index-file check cannot verify web-server directory-listing configuration.
+
+This is a diagnostic tool, not a malware scanner, firewall, penetration test or guarantee of security. Heuristic checks can produce false positives. File hash changes may be legitimate updates. DKIM checks use common selectors only. Network checks depend on hosting capabilities. WP-Cron is traffic-driven unless a real server cron is configured.
+
+The initial release does not include a commercial vulnerability intelligence database, automatic malware removal, quarantine, automatic hardening changes, cloud dashboard or AI API.
 
 == Installation ==
-1. Upload the smartsite-wp-guardian-ai folder to /wp-content/plugins/, or upload the ZIP through Plugins > Add New > Upload Plugin.
+
+1. Upload the smartsite-wp-guardian-ai folder to /wp-content/plugins/, or upload the ZIP through Plugins > Add New Plugin > Upload Plugin.
 2. Activate the plugin.
 3. Open WP Guardian AI in the WordPress admin menu.
-4. Select Run security scan.
+4. Select Run full security scan.
 
 == Privacy ==
-Scan results are stored locally in the WordPress database. The WordPress core version check may contact api.wordpress.org. No scan findings are transmitted to SmartSite.
+
+Findings are stored in the site's own database. WordPress core version checks contact api.wordpress.org; SSL and DNS checks query the site's host and DNS records. Findings are not transmitted to SmartSite.
 
 == License ==
+
 This plugin is licensed under the GPL-2.0-or-later license.
