@@ -1,4 +1,4 @@
-name: PHP lint
+name: PHP lint and plugin package
 
 on:
   push:
@@ -19,3 +19,26 @@ jobs:
       - name: Lint PHP files
         run: |
           find . -name '*.php' -not -path './vendor/*' -print0 | xargs -0 -n1 php -l
+
+  package:
+    needs: lint
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Build installable WordPress plugin ZIP
+        run: |
+          mkdir -p dist/smartsite-wp-guardian-ai/includes dist/smartsite-wp-guardian-ai/assets/css dist/smartsite-wp-guardian-ai/assets/js
+          cp smartsite-wp-guardian-ai.php uninstall.php readme.txt LICENSE dist/smartsite-wp-guardian-ai/
+          cp includes/*.php dist/smartsite-wp-guardian-ai/includes/
+          cp assets/css/* dist/smartsite-wp-guardian-ai/assets/css/
+          cp assets/js/* dist/smartsite-wp-guardian-ai/assets/js/
+          cd dist
+          zip -r smartsite-wp-guardian-ai-1.0.0.zip smartsite-wp-guardian-ai
+      - name: Upload installable ZIP
+        uses: actions/upload-artifact@v4
+        with:
+          name: smartsite-wp-guardian-ai-1.0.0
+          path: dist/smartsite-wp-guardian-ai-1.0.0.zip
+          if-no-files-found: error
+          retention-days: 30
