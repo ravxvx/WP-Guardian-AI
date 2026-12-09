@@ -14,6 +14,8 @@ class SGA_Admin {
 		add_menu_page(__('WP Guardian AI','smartsite-wp-guardian-ai'),__('WP Guardian AI','smartsite-wp-guardian-ai'),'manage_options','sga-dashboard',array($this,'render_dashboard'),'dashicons-shield-alt',58);
 		add_submenu_page('sga-dashboard',__('Dashboard','smartsite-wp-guardian-ai'),__('Dashboard','smartsite-wp-guardian-ai'),'manage_options','sga-dashboard',array($this,'render_dashboard'));
 		add_submenu_page('sga-dashboard',__('Security Scanner','smartsite-wp-guardian-ai'),__('Security Scanner','smartsite-wp-guardian-ai'),'manage_options','sga-scanner',array($this,'render_scanner'));
+		add_submenu_page('sga-dashboard',__('Plugin & Theme Security','smartsite-wp-guardian-ai'),__('Plugin & Theme Security','smartsite-wp-guardian-ai'),'manage_options','sga-components',array($this,'render_components'));
+		add_submenu_page('sga-dashboard',__('Security Hardening','smartsite-wp-guardian-ai'),__('Security Hardening','smartsite-wp-guardian-ai'),'manage_options','sga-hardening',array($this,'render_hardening'));
 		add_submenu_page('sga-dashboard',__('File Integrity','smartsite-wp-guardian-ai'),__('File Integrity','smartsite-wp-guardian-ai'),'manage_options','sga-integrity',array($this,'render_integrity'));
 		add_submenu_page('sga-dashboard',__('SSL & DNS Monitor','smartsite-wp-guardian-ai'),__('SSL & DNS Monitor','smartsite-wp-guardian-ai'),'manage_options','sga-monitor',array($this,'render_monitor'));
 		add_submenu_page('sga-dashboard',__('Reports','smartsite-wp-guardian-ai'),__('Reports','smartsite-wp-guardian-ai'),'manage_options','sga-reports',array($this,'render_reports'));
@@ -75,7 +77,7 @@ class SGA_Admin {
 		if(!in_array($schedule,array('off','daily','sga_weekly'),true)){$schedule='off';}
 		$email=isset($_POST['notification_email'])?sanitize_email(wp_unslash($_POST['notification_email'])):get_option('admin_email');
 		if(!is_email($email)){$email=get_option('admin_email');}
-		$settings=array('retention_days'=>isset($_POST['retention_days'])?min(365,absint($_POST['retention_days'])):30,'email_notifications'=>isset($_POST['email_notifications'])?1:0,'scan_schedule'=>$schedule,'notification_email'=>$email);
+		$settings=array('retention_days'=>isset($_POST['retention_days'])?min(365,absint($_POST['retention_days'])):30,'email_notifications'=>isset($_POST['email_notifications'])?1:0,'external_vulnerability_intel'=>isset($_POST['external_vulnerability_intel'])?1:0,'scan_schedule'=>$schedule,'notification_email'=>$email);
 		update_option('sga_settings',$settings);
 		SGA_Notifications::reschedule($schedule);
 		wp_safe_redirect(admin_url('admin.php?page=sga-settings&sga_saved=1'));exit;
@@ -104,6 +106,15 @@ class SGA_Admin {
 		if(!current_user_can('manage_options')){return;}
 		?><div class="wrap sga-wrap"><?php $this->header('Core, PHP, WordPress configuration, plugin and theme checks'); ?><section class="sga-panel"><h2>Security scanner results</h2><?php $this->finding_cards(array_values(array_filter($this->findings(),function($f){return !in_array($f['id'],array('core_checksums','uploads_php','file_baseline','ssl_certificate','spf_record','dmarc_record','dkim_record'),true);}))); ?></section></div><?php
 	}
+	public function render_components() {
+		if(!current_user_can('manage_options')){return;}
+		?><div class="wrap sga-wrap"><?php $this->header('Installed plugin and theme updates plus optional known vulnerability intelligence'); ?><section class="sga-panel"><h2>Plugin & Theme Security</h2><?php $this->finding_cards(array_values(array_filter($this->findings(),function($f){return in_array($f['id'],array('plugin_updates','theme_updates'),true)||0===strpos($f['id'],'vuln_')||'vulnerability_intel'===$f['id'];}))); ?><p class="sga-disclaimer">Vulnerability intelligence is optional and disabled by default. When enabled, component slugs are sent to WPVulnerability; versions are compared locally. Private or renamed components may not map correctly. Review advisories before taking action.</p></section></div><?php
+	}
+	public function render_hardening() {
+		if(!current_user_can('manage_options')){return;}
+		$ids=array('debug_mode','file_editor','wp_config','auto_updates','https','xmlrpc');
+		?><div class="wrap sga-wrap"><?php $this->header('WordPress configuration and hardening recommendations'); ?><section class="sga-panel"><h2>Security Hardening</h2><?php $this->finding_cards(array_values(array_filter($this->findings(),function($f)use($ids){return in_array($f['id'],$ids,true);}))); ?></section></div><?php
+	}
 	public function render_integrity() {
 		if(!current_user_can('manage_options')){return;}
 		$ids=array('core_checksums','uploads_php','file_baseline');
@@ -126,6 +137,7 @@ class SGA_Admin {
 		<section class="sga-panel"><h2>Notifications & settings</h2><form method="post" action="<?php echo esc_url(admin_url('admin-post.php')); ?>"><input type="hidden" name="action" value="sga_save_settings"><?php wp_nonce_field('sga_save_settings'); ?>
 		<table class="form-table"><tr><th scope="row"><label for="sga_schedule">Automatic scan schedule</label></th><td><select id="sga_schedule" name="scan_schedule"><option value="off" <?php selected($schedule,'off'); ?>>Off</option><option value="daily" <?php selected($schedule,'daily'); ?>>Daily</option><option value="sga_weekly" <?php selected($schedule,'sga_weekly'); ?>>Weekly</option></select><p class="description">Scheduled scans use WP-Cron, which runs when the site receives visits. For reliable scheduling, configure a real server cron.</p></td></tr>
 		<tr><th scope="row">Email notifications</th><td><label><input type="checkbox" name="email_notifications" value="1" <?php checked(!empty($s['email_notifications'])); ?>> Email me when a scheduled scan finds items requiring review</label></td></tr>
+		<tr><th scope="row">External vulnerability intelligence</th><td><label><input type="checkbox" name="external_vulnerability_intel" value="1" <?php checked(!empty($s['external_vulnerability_intel'])); ?>> Enable lookups against the public WPVulnerability API</label><p class="description">Disabled by default. When enabled and a scan runs, component slugs (not your site URL, content, credentials or installed version) are sent to wpvulnerability.net. The service can see the connecting server IP. Results are cached locally for 12 hours. Review its <a href="https://www.wpvulnerability.com/faq/" target="_blank" rel="noopener noreferrer">FAQ and privacy information</a>.</p></td></tr>
 		<tr><th scope="row"><label for="sga_email">Notification email</label></th><td><input class="regular-text" type="email" id="sga_email" name="notification_email" value="<?php echo esc_attr(isset($s['notification_email'])?$s['notification_email']:get_option('admin_email')); ?>"></td></tr>
 		<tr><th scope="row"><label for="sga_retention">Scan history retention</label></th><td><input type="number" min="0" max="365" id="sga_retention" name="retention_days" value="<?php echo esc_attr(isset($s['retention_days'])?$s['retention_days']:30); ?>"> days <p class="description">0 disables automatic cleanup. Cleanup runs after manual scans.</p></td></tr></table>
 		<?php submit_button('Save settings'); ?></form></section>
