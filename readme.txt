@@ -29,7 +29,7 @@ Modules:
 
 This is a diagnostic tool, not a malware scanner, firewall, penetration test or guarantee of security. Heuristic checks can produce false positives. File hash changes may be legitimate updates. DKIM checks use common selectors only. Network checks depend on hosting capabilities. WP-Cron is traffic-driven unless a real server cron is configured.
 
-Optional vulnerability intelligence uses the independent WPVulnerability public API. When enabled, component slugs are sent to the service; installed versions are compared locally. The service can see the connecting server IP. No site URL, content, credentials or installed versions are intentionally sent. Results may contain errors or omissions. The initial release does not include automatic malware removal, quarantine, automatic hardening changes, cloud dashboard or generative AI API.
+Optional vulnerability intelligence uses the independent WPVulnerability public API. When enabled, plugin/theme slugs and the WordPress core version are sent to the service; plugin/theme versions are compared locally. The service can see the connecting server IP. No site URL, content or credentials are intentionally sent. Results may contain errors or omissions. The initial release does not include automatic malware removal, quarantine, automatic hardening changes, cloud dashboard or generative AI API.
 
 == Installation ==
 
