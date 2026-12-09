@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.1.0
+- Renamed to SmartSite Guardian – Security Scanner & Health Check (slug `smartsite-guardian`) for WordPress.org.
+- Prepared statements with `%i` for every query; unique `smartsite_guardian` prefix.
+- Full i18n; readme with External services section.
+- Rotating file-hash batches, core checksum false positives fixed, HTTPS check fixed for cron/CLI.
+- Vulnerability lookup coverage reported; retention applied to scheduled scans; uninstall data option.
+
 ## 1.0.0
 - Added security dashboard and security score.
 - Added WordPress, PHP, HTTPS, XML-RPC, administrator, plugin/theme update and configuration checks.
