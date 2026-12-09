@@ -1,47 +1,92 @@
-=== SmartSite WP Guardian AI ===
-Contributors: smartsite
-Tags: security, scanner, health-check, monitoring, privacy, file-integrity
+=== SmartSite Guardian – Security Health Check ===
+Contributors: ravxvx
+Tags: security, health check, file integrity, ssl, vulnerability
 Requires at least: 6.5
-Tested up to: 7.1
+Tested up to: 7.2
 Requires PHP: 8.1
-Stable tag: 1.0.0
+Stable tag: 1.1.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
-A privacy-first WordPress security health scanner with file integrity, SSL/DNS monitoring, reports and notifications.
+Privacy-first security health checks: configuration, core and file integrity, SSL and email DNS checks, reports and scheduled scans.
 
 == Description ==
 
-Modules:
-* Security dashboard with score, findings and scan history.
-* Security checks for WordPress version, PHP, WP_DEBUG, dashboard file editor, HTTPS, XML-RPC, administrator accounts, plugin/theme updates, wp-config permissions and automatic update settings.
-* Core file checksum verification using available official WordPress checksums.
-* Bounded heuristic inspection of PHP files in uploads.
-* SHA-256 baseline for up to 1,500 plugin/theme files per scan.
-* Optional WPVulnerability public database checks for installed plugins and active theme. Disabled by default; administrator consent required. Component slugs only are sent; installed version matching is local.
-* TLS certificate verification and expiry check.
-* SPF and DMARC checks and DKIM lookup for common selectors.
-* Security hardening recommendations.
-* Downloadable HTML reports, printable to PDF through the browser.
-* Optional daily/weekly scheduled scans and email notifications.
+SmartSite Guardian runs a read-only security health check of your WordPress site and explains every result in plain language. It never changes your site configuration and never sends scan results anywhere.
 
-== Important limitations ==
+**What it checks**
 
-This is a diagnostic tool, not a malware scanner, firewall, penetration test or guarantee of security. Heuristic checks can produce false positives. File hash changes may be legitimate updates. DKIM checks use common selectors only. Network checks depend on hosting capabilities. WP-Cron is traffic-driven unless a real server cron is configured.
+* **Security scanner** – WordPress version, PHP version, WP_DEBUG, the dashboard file editor, HTTPS, XML-RPC, number of administrator accounts, plugin and theme updates, wp-config.php permissions and automatic update settings.
+* **File integrity** – compares core files with the official WordPress checksums, inspects PHP files found in the uploads folder with simple heuristics, and keeps a SHA-256 baseline of plugin and theme files. Large sites are hashed in batches; every scan continues where the previous one stopped.
+* **SSL & DNS monitor** – verifies the TLS certificate and its expiry, and looks for SPF, DMARC and DKIM (common selectors) records.
+* **Known vulnerabilities (optional)** – checks installed plugins, the active theme and WordPress core against the public WPVulnerability database. Disabled by default.
+* **Security score and history** – a 0–100 score, the list of items to review and a configurable history.
+* **Reports** – download a self-contained HTML report and print it to PDF from your browser.
+* **Scheduled scans** – optional daily or weekly scans with an email when something needs review.
 
-Optional vulnerability intelligence uses the independent WPVulnerability public API. When enabled, plugin/theme slugs and the WordPress core version are sent to the service; plugin/theme versions are compared locally. The service can see the connecting server IP. No site URL, content or credentials are intentionally sent. Results may contain errors or omissions. The initial release does not include automatic malware removal, quarantine, automatic hardening changes, cloud dashboard or generative AI API.
+**Important limitations**
+
+This is a diagnostic tool, not a malware scanner, firewall, penetration test or guarantee of security. Heuristic checks can produce false positives. A file hash change may be a legitimate update. DKIM checks use common selectors only. Network checks depend on your hosting. WP-Cron runs only when the site receives visits unless a real server cron is configured.
+
+== External services ==
+
+This plugin connects to the following services.
+
+**WPVulnerability API (optional, off by default)**
+Used to find published security advisories for the components installed on your site. Requests are sent only after an administrator enables "External vulnerability intelligence" in SmartSite Guardian → Settings, and only while a scan runs (manual or scheduled). For each component the plugin sends the plugin or theme slug, or the WordPress core version, to https://www.wpvulnerability.net/. Installed plugin and theme versions are compared on your server and are not sent. The site URL, content and credentials are not sent; the service can see the IP address of your server. Responses are cached for 12 hours.
+Service website, data and usage information: https://www.wpvulnerability.com/
+
+**WordPress.org APIs**
+The scan uses the WordPress core functions that check for core, plugin and theme updates (wp_version_check, wp_update_plugins, wp_update_themes) and download the official core file checksums (get_core_checksums). These send the same data WordPress already sends during its own update checks (WordPress version, PHP version, locale, list of installed plugins and themes, site URL) to api.wordpress.org.
+Privacy policy: https://wordpress.org/about/privacy/
+
+**Your own site and DNS**
+The SSL check opens a TLS connection to your own site address, and the DNS check queries the public DNS records of your domain. No third-party service is involved beyond your DNS resolver.
 
 == Installation ==
 
-1. Upload the smartsite-wp-guardian-ai folder to /wp-content/plugins/, or upload the ZIP through Plugins > Add New Plugin > Upload Plugin.
+1. Upload the plugin through Plugins → Add New Plugin → Upload Plugin, or install it from the WordPress.org plugin directory.
 2. Activate the plugin.
-3. Open WP Guardian AI in the WordPress admin menu.
-4. Select Run full security scan.
+3. Open SmartSite Guardian in the admin menu.
+4. Click "Run full security scan".
 
-== Privacy ==
+== Frequently Asked Questions ==
 
-Findings are stored in the site's own database. WordPress core version checks contact api.wordpress.org; SSL and DNS checks query the site's host and DNS records. Findings are not transmitted to SmartSite.
+= Does the plugin change my site? =
 
-== License ==
+No. Every check is read-only. Recommendations explain what you can change yourself.
 
-This plugin is licensed under the GPL-2.0-or-later license.
+= Is my data sent to SmartSite? =
+
+No. Scan results are stored only in your own WordPress database.
+
+= Why does a full scan take a while? =
+
+The scan hashes plugin and theme files, checks updates, your certificate and DNS records. File hashing and optional vulnerability lookups have time limits so the scan finishes on shared hosting; remaining work continues during the next scan.
+
+= What happens when I delete the plugin? =
+
+Scheduled scans are always removed. Scan history, file hashes and settings are deleted only if you enable "Delete all data when the plugin is deleted" in Settings.
+
+== Changelog ==
+
+= 1.1.0 =
+* Renamed to SmartSite Guardian – Security Health Check (new slug smartsite-guardian).
+* All database queries use prepared statements with identifier placeholders.
+* Unique smartsite_guardian prefix for functions, classes, options, tables, hooks and transients.
+* Full translation support.
+* Plugin and theme files are hashed in rotating batches so every file is eventually covered.
+* Core checksum check ignores bundled plugins and themes in wp-content, which may be legitimately removed.
+* HTTPS check works in scheduled scans and WP-CLI.
+* Vulnerability lookups report how many components were checked; remaining components continue in the next scans.
+* Scan history retention now applies to scheduled scans too.
+* New setting to delete all plugin data on uninstall.
+* Time limits for file hashing and remote lookups.
+
+= 1.0.0 =
+* Initial release.
+
+== Upgrade Notice ==
+
+= 1.1.0 =
+New plugin slug. If you installed version 1.0.0 from GitHub, deactivate and delete it after installing 1.1.0.

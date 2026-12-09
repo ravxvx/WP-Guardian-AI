@@ -10,4 +10,4 @@ https://github.com/ravxvx/WP-Guardian-AI/security/advisories/new
 Include the affected version, impact, reproduction steps and any suggested mitigation.
 
 ## Scope
-WP Guardian AI is a diagnostic plugin. It is not a firewall, malware-removal product or guarantee that a WordPress site is secure.
+SmartSite Guardian is a diagnostic plugin. It is not a firewall, malware-removal product or guarantee that a WordPress site is secure.

@@ -27,18 +27,22 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
       - name: Build installable WordPress plugin ZIP
+        id: build
         run: |
-          mkdir -p dist/smartsite-wp-guardian-ai/includes dist/smartsite-wp-guardian-ai/assets/css dist/smartsite-wp-guardian-ai/assets/js
-          cp smartsite-wp-guardian-ai.php uninstall.php readme.txt LICENSE dist/smartsite-wp-guardian-ai/
-          cp includes/*.php dist/smartsite-wp-guardian-ai/includes/
-          cp assets/css/* dist/smartsite-wp-guardian-ai/assets/css/
-          cp assets/js/* dist/smartsite-wp-guardian-ai/assets/js/
+          VERSION=$(grep -m1 -oP '^ \* Version:\s*\K\S+' smartsite-guardian.php)
+          D=dist/smartsite-guardian
+          mkdir -p $D/includes $D/assets/css $D/assets/js
+          cp smartsite-guardian.php uninstall.php readme.txt LICENSE $D/
+          cp includes/*.php $D/includes/
+          cp assets/css/* $D/assets/css/
+          cp assets/js/* $D/assets/js/
           cd dist
-          zip -r smartsite-wp-guardian-ai-1.0.0.zip smartsite-wp-guardian-ai
+          zip -r smartsite-guardian-$VERSION.zip smartsite-guardian
+          echo "version=$VERSION" >> "$GITHUB_OUTPUT"
       - name: Upload installable ZIP
         uses: actions/upload-artifact@v4
         with:
-          name: smartsite-wp-guardian-ai-1.0.0
-          path: dist/smartsite-wp-guardian-ai-1.0.0.zip
+          name: smartsite-guardian-${{ steps.build.outputs.version }}
+          path: dist/smartsite-guardian-*.zip
           if-no-files-found: error
           retention-days: 30
