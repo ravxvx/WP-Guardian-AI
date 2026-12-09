@@ -68,6 +68,14 @@ The scan hashes plugin and theme files, checks updates, your certificate and DNS
 
 Scheduled scans are always removed. Scan history, file hashes and settings are deleted only if you enable "Delete all data when the plugin is deleted" in Settings.
 
+== Screenshots ==
+
+1. Dashboard with the security score, items to review and scan history.
+2. File integrity: core checksums, PHP files in uploads and the plugin/theme file baseline.
+3. SSL & DNS monitor: TLS certificate, SPF, DMARC and DKIM checks.
+4. Settings: scheduled scans, email notifications, optional vulnerability lookups and data retention.
+5. Reports: downloadable HTML report and scan history.
+
 == Changelog ==
 
 = 1.1.0 =
@@ -82,6 +90,7 @@ Scheduled scans are always removed. Scan history, file hashes and settings are d
 * Scan history retention now applies to scheduled scans too.
 * New setting to delete all plugin data on uninstall.
 * Time limits for file hashing and remote lookups.
+* A small index.php directory guard in uploads is no longer reported as a PHP file.
 
 = 1.0.0 =
 * Initial release.

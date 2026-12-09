@@ -114,9 +114,14 @@ class SmartSite_Guardian_Integrity {
 			if ( ! $file->isFile() || $file->isLink() || ! in_array( strtolower( $file->getExtension() ), $extensions, true ) || ! $file->isReadable() || $file->getSize() > 524288 ) {
 				continue;
 			}
-			++$count;
 			$contents = file_get_contents( $file->getPathname() ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_get_contents_file_get_contents -- Reading a local file for inspection.
-			if ( is_string( $contents ) && preg_match( '/\b(eval\s*\(|base64_decode\s*\(|gzinflate\s*\(|shell_exec\s*\(|passthru\s*\(|assert\s*\(\s*\$)/i', $contents ) ) {
+			$matches  = is_string( $contents ) && preg_match( '/\b(eval\s*\(|base64_decode\s*\(|gzinflate\s*\(|shell_exec\s*\(|passthru\s*\(|assert\s*\(\s*\$)/i', $contents );
+			// A tiny index.php ("Silence is golden") is the recommended directory-listing guard, not a risk.
+			if ( ! $matches && 'index.php' === strtolower( $file->getFilename() ) && $file->getSize() < 256 ) {
+				continue;
+			}
+			++$count;
+			if ( $matches ) {
 				$suspicious[] = str_replace( trailingslashit( ABSPATH ), '', $file->getPathname() );
 				if ( count( $suspicious ) >= 10 ) {
 					break;
