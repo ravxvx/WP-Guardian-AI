@@ -104,7 +104,7 @@ class SGA_Admin {
 	}
 	public function render_scanner() {
 		if(!current_user_can('manage_options')){return;}
-		?><div class="wrap sga-wrap"><?php $this->header('Core, PHP, WordPress configuration, plugin and theme checks'); ?><section class="sga-panel"><h2>Security scanner results</h2><?php $this->finding_cards(array_values(array_filter($this->findings(),function($f){return !in_array($f['id'],array('core_checksums','uploads_php','file_baseline','ssl_certificate','spf_record','dmarc_record','dkim_record'),true);}))); ?></section></div><?php
+		?><div class="wrap sga-wrap"><?php $this->header('Core, PHP, WordPress configuration, plugin and theme checks'); ?><section class="sga-panel"><h2>Security scanner results</h2><?php $this->finding_cards(array_values(array_filter($this->findings(),function($f){return !in_array($f['id'],array('core_checksums','uploads_php','file_baseline','ssl_certificate','spf_record','dmarc_record','dkim_record','vulnerability_intel'),true)&&0!==strpos($f['id'],'vuln_');}))); ?></section></div><?php
 	}
 	public function render_components() {
 		if(!current_user_can('manage_options')){return;}
