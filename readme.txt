@@ -1,6 +1,6 @@
-=== SmartSite Guardian – Security Health Check ===
+=== SmartSite Guardian – Security Scanner & Health Check ===
 Contributors: ravxvx
-Tags: security, health check, file integrity, ssl, vulnerability
+Tags: security, security scan, vulnerability, file integrity, ssl
 Requires at least: 6.5
 Tested up to: 7.2
 Requires PHP: 8.1
@@ -8,11 +8,13 @@ Stable tag: 1.1.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
-Privacy-first security health checks: configuration, core and file integrity, SSL and email DNS checks, reports and scheduled scans.
+Security scanner and health check: vulnerability alerts, file change detection, core checksums, SSL and email DNS checks, security score and reports.
 
 == Description ==
 
-SmartSite Guardian runs a read-only security health check of your WordPress site and explains every result in plain language. It never changes your site configuration and never sends scan results anywhere.
+SmartSite Guardian is a free WordPress security scanner and site health check. One click runs a security scan of your configuration, plugins and themes, checks for known vulnerabilities, detects changed core, plugin and theme files, verifies your SSL certificate and email DNS records (SPF, DKIM, DMARC), and gives you a security score with clear, step-by-step hardening recommendations.
+
+Every check is read-only: the plugin never changes your site and never sends scan results anywhere. It is lightweight, has no external dashboard or account, and works on shared hosting.
 
 **What it checks**
 
@@ -56,6 +58,10 @@ The SSL check opens a TLS connection to your own site address, and the DNS check
 
 No. Every check is read-only. Recommendations explain what you can change yourself.
 
+= Is SmartSite Guardian a malware scanner or firewall? =
+
+It is a security scanner and health check. It flags suspicious code patterns in PHP files inside uploads and core, plugin or theme files that changed, which are common signs of a hacked site, but it does not remove malware and it is not a firewall. Use it together with backups and, if you need one, a firewall.
+
 = Is my data sent to SmartSite? =
 
 No. Scan results are stored only in your own WordPress database.
@@ -79,7 +85,7 @@ Scheduled scans are always removed. Scan history, file hashes and settings are d
 == Changelog ==
 
 = 1.1.0 =
-* Renamed to SmartSite Guardian – Security Health Check (new slug smartsite-guardian).
+* Renamed to SmartSite Guardian – Security Scanner & Health Check (new slug smartsite-guardian).
 * All database queries use prepared statements with identifier placeholders.
 * Unique smartsite_guardian prefix for functions, classes, options, tables, hooks and transients.
 * Full translation support.

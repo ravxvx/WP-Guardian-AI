@@ -1,4 +1,4 @@
-# SmartSite Guardian – Security Health Check
+# SmartSite Guardian – Security Scanner & Health Check
 
 **Free, privacy-first WordPress security health checks by [SmartSite.ie](https://smartsite.ie/).**
 

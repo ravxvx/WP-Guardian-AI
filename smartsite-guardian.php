@@ -1,8 +1,8 @@
 <?php
 /**
- * Plugin Name:       SmartSite Guardian – Security Health Check
+ * Plugin Name:       SmartSite Guardian – Security Scanner & Health Check
  * Plugin URI:        https://github.com/ravxvx/WP-Guardian-AI
- * Description:       Privacy-first WordPress security health checks: configuration, core and file integrity, SSL/DNS monitoring and downloadable reports.
+ * Description:       Security scanner and health check: vulnerability alerts, file change detection, core checksums, SSL and email DNS checks, security score and reports.
  * Version:           1.1.0
  * Requires at least: 6.5
  * Requires PHP:      8.1
