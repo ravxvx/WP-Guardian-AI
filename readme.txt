@@ -18,6 +18,7 @@ Modules:
 * Core file checksum verification using available official WordPress checksums.
 * Bounded heuristic inspection of PHP files in uploads.
 * SHA-256 baseline for up to 1,500 plugin/theme files per scan.
+* Optional WPVulnerability public database checks for installed plugins and active theme. Disabled by default; administrator consent required. Component slugs only are sent; installed version matching is local.
 * TLS certificate verification and expiry check.
 * SPF and DMARC checks and DKIM lookup for common selectors.
 * Security hardening recommendations.
@@ -28,7 +29,7 @@ Modules:
 
 This is a diagnostic tool, not a malware scanner, firewall, penetration test or guarantee of security. Heuristic checks can produce false positives. File hash changes may be legitimate updates. DKIM checks use common selectors only. Network checks depend on hosting capabilities. WP-Cron is traffic-driven unless a real server cron is configured.
 
-The initial release does not include a commercial vulnerability intelligence database, automatic malware removal, quarantine, automatic hardening changes, cloud dashboard or AI API.
+Optional vulnerability intelligence uses the independent WPVulnerability public API. When enabled, component slugs are sent to the service; installed versions are compared locally. The service can see the connecting server IP. No site URL, content, credentials or installed versions are intentionally sent. Results may contain errors or omissions. The initial release does not include automatic malware removal, quarantine, automatic hardening changes, cloud dashboard or generative AI API.
 
 == Installation ==
 
