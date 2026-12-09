@@ -18,6 +18,7 @@ define('SGA_VERSION','1.0.0');define('SGA_FILE',__FILE__);define('SGA_PATH',plug
 require_once SGA_PATH.'includes/class-sga-activator.php';
 require_once SGA_PATH.'includes/class-sga-integrity.php';
 require_once SGA_PATH.'includes/class-sga-monitor.php';
+require_once SGA_PATH.'includes/class-sga-vulnerability.php';
 require_once SGA_PATH.'includes/class-sga-scanner.php';
 require_once SGA_PATH.'includes/class-sga-reports.php';
 require_once SGA_PATH.'includes/class-sga-notifications.php';
