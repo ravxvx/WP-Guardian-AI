@@ -1,0 +1,12 @@
+# Changelog
+
+## 1.0.0
+- Added security dashboard and security score.
+- Added WordPress, PHP, HTTPS, XML-RPC, administrator, plugin/theme update and configuration checks.
+- Added core checksum verification.
+- Added bounded uploads PHP heuristic inspection.
+- Added SHA-256 plugin/theme file baseline.
+- Added TLS certificate and SPF/DMARC/common-selector DKIM checks.
+- Added HTML security report export.
+- Added optional daily/weekly scheduled scans and email notifications.
+- Added database schema versioning and GitHub Actions PHP lint workflow.
