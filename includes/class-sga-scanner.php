@@ -22,7 +22,7 @@ class SGA_Scanner {
 			$result=call_user_func($check[3]);
 			$findings[]=array_merge(array('id'=>$check[0],'title'=>$check[1],'weight'=>$check[2]),$result);
 		}
-		$findings=array_merge($findings,(new SGA_Integrity())->run(),(new SGA_Monitor())->run());
+		$findings=array_merge($findings,(new SGA_Integrity())->run(),(new SGA_Monitor())->run(),(new SGA_Vulnerability())->run());
 		$score=100; $issues=0;
 		foreach($findings as $finding){
 			if('pass'!==$finding['status']){ $score-=(int)$finding['weight']; ++$issues; }
