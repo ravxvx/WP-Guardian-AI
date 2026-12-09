@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.1.1
+- File baseline resolves each installed theme through its own theme root (`wp_get_themes()`).
+- External services: WPVulnerability terms of use, data license and privacy policy links.
+
 ## 1.1.0
 - Renamed to SmartSite Guardian – Security Scanner & Health Check (slug `smartsite-guardian`) for WordPress.org.
 - Prepared statements with `%i` for every query; unique `smartsite_guardian` prefix.

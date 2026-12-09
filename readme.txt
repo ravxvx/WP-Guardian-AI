@@ -4,7 +4,7 @@ Tags: security, security scan, vulnerability, file integrity, ssl
 Requires at least: 6.5
 Tested up to: 7.2
 Requires PHP: 8.1
-Stable tag: 1.1.0
+Stable tag: 1.1.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -35,8 +35,9 @@ This is a diagnostic tool, not a malware scanner, firewall, penetration test or 
 This plugin connects to the following services.
 
 **WPVulnerability API (optional, off by default)**
-Used to find published security advisories for the components installed on your site. Requests are sent only after an administrator enables "External vulnerability intelligence" in SmartSite Guardian → Settings, and only while a scan runs (manual or scheduled). For each component the plugin sends the plugin or theme slug, or the WordPress core version, to https://www.wpvulnerability.net/. Installed plugin and theme versions are compared on your server and are not sent. The site URL, content and credentials are not sent; the service can see the IP address of your server. Responses are cached for 12 hours.
-Service website, data and usage information: https://www.wpvulnerability.com/
+WPVulnerability is a public database of known security vulnerabilities in WordPress core, plugins and themes. The plugin uses it to tell you whether an installed component version has a published security advisory.
+Requests are sent only after an administrator enables "External vulnerability intelligence" in SmartSite Guardian → Settings, and only while a scan runs (manual or scheduled). For each component the plugin sends the plugin or theme slug, or the WordPress core version, to https://www.wpvulnerability.net/. Installed plugin and theme versions are compared on your server and are not sent. The site URL, content and credentials are not sent; the service can see the IP address of your server. Responses are cached for 12 hours.
+The service is provided by ROBOTSTXT. Terms of use: https://www.robotstxt.es/legal/ · Data license: https://www.wpvulnerability.com/license/ · Privacy policy: https://www.wpvulnerability.com/privacy/
 
 **WordPress.org APIs**
 The scan uses the WordPress core functions that check for core, plugin and theme updates (wp_version_check, wp_update_plugins, wp_update_themes) and download the official core file checksums (get_core_checksums). These send the same data WordPress already sends during its own update checks (WordPress version, PHP version, locale, list of installed plugins and themes, site URL) to api.wordpress.org.
@@ -84,6 +85,10 @@ Scheduled scans are always removed. Scan history, file hashes and settings are d
 
 == Changelog ==
 
+= 1.1.1 =
+* File baseline resolves every installed theme through its own registered theme root.
+* External services: links to the WPVulnerability terms of use, data license and privacy policy.
+
 = 1.1.0 =
 * Renamed to SmartSite Guardian – Security Scanner & Health Check (new slug smartsite-guardian).
 * All database queries use prepared statements with identifier placeholders.
@@ -102,6 +107,9 @@ Scheduled scans are always removed. Scan history, file hashes and settings are d
 * Initial release.
 
 == Upgrade Notice ==
+
+= 1.1.1 =
+Themes in additional theme directories are now included in the file baseline.
 
 = 1.1.0 =
 New plugin slug. If you installed version 1.0.0 from GitHub, deactivate and delete it after installing 1.1.0.

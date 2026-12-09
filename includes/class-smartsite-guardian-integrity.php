@@ -122,7 +122,7 @@ class SmartSite_Guardian_Integrity {
 			}
 			++$count;
 			if ( $matches ) {
-				$suspicious[] = str_replace( trailingslashit( ABSPATH ), '', $file->getPathname() );
+				$suspicious[] = 'uploads/' . ltrim( substr( wp_normalize_path( $file->getPathname() ), strlen( wp_normalize_path( $uploads['basedir'] ) ) ), '/' );
 				if ( count( $suspicious ) >= 10 ) {
 					break;
 				}
@@ -158,25 +158,40 @@ class SmartSite_Guardian_Integrity {
 	}
 
 	/**
-	 * Lists plugin and theme files eligible for hashing, relative to WP_CONTENT_DIR.
+	 * Directories to baseline: the plugins directory and every installed theme,
+	 * each resolved through the theme's own registered theme root.
 	 *
-	 * @return array<int,string>
+	 * @return array<string,string> Map of label prefix => absolute directory.
+	 */
+	private function baseline_roots() {
+		$roots = array( 'plugins/' => WP_PLUGIN_DIR );
+		foreach ( wp_get_themes() as $stylesheet => $theme ) {
+			$roots[ 'themes/' . $stylesheet . '/' ] = $theme->get_stylesheet_directory();
+		}
+		return $roots;
+	}
+
+	/**
+	 * Lists plugin and theme files eligible for hashing.
+	 *
+	 * @return array<string,string> Map of stable label (e.g. plugins/akismet/akismet.php) => absolute path, sorted by label.
 	 */
 	private function baseline_files() {
 		$files = array();
-		foreach ( array( WP_PLUGIN_DIR, get_theme_root() ) as $base ) {
-			if ( ! is_dir( $base ) || ! is_readable( $base ) ) {
+		foreach ( $this->baseline_roots() as $prefix => $base ) {
+			if ( ! $base || ! is_dir( $base ) || ! is_readable( $base ) ) {
 				continue;
 			}
+			$base     = trailingslashit( wp_normalize_path( $base ) );
 			$iterator = new RecursiveIteratorIterator( new RecursiveDirectoryIterator( $base, FilesystemIterator::SKIP_DOTS ), RecursiveIteratorIterator::LEAVES_ONLY );
 			foreach ( $iterator as $file ) {
 				if ( $file->isFile() && ! $file->isLink() && $file->isReadable() && $file->getSize() <= self::MAX_FILE_SIZE ) {
-					$files[] = $file->getPathname();
+					$path = wp_normalize_path( $file->getPathname() );
+					$files[ $prefix . substr( $path, strlen( $base ) ) ] = $path;
 				}
 			}
 		}
-		$files = array_values( array_unique( $files ) );
-		sort( $files, SORT_STRING );
+		ksort( $files, SORT_STRING );
 		return $files;
 	}
 
@@ -187,10 +202,11 @@ class SmartSite_Guardian_Integrity {
 	 */
 	private function file_baseline() {
 		global $wpdb;
-		$title = __( 'Plugin/theme file baseline', 'smartsite-guardian' );
-		$table = SmartSite_Guardian_Storage::hashes_table();
-		$files = $this->baseline_files();
-		$total = count( $files );
+		$title  = __( 'Plugin/theme file baseline', 'smartsite-guardian' );
+		$table  = SmartSite_Guardian_Storage::hashes_table();
+		$files  = $this->baseline_files();
+		$labels = array_keys( $files );
+		$total  = count( $files );
 		if ( ! $total ) {
 			return SmartSite_Guardian_Finding::make( 'file_baseline', $title, 'warning', 'low', __( 'No plugin or theme files could be read.', 'smartsite-guardian' ), __( 'Check filesystem permissions.', 'smartsite-guardian' ) );
 		}
@@ -212,8 +228,8 @@ class SmartSite_Guardian_Integrity {
 		$limit   = min( self::BATCH_SIZE, $total );
 
 		while ( $checked < $limit && ( microtime( true ) - $start ) < self::TIME_BUDGET ) {
-			$path     = $files[ ( $offset + $checked ) % $total ];
-			$relative = ltrim( str_replace( wp_normalize_path( WP_CONTENT_DIR ), '', wp_normalize_path( $path ) ), '/' );
+			$relative = $labels[ ( $offset + $checked ) % $total ];
+			$path     = $files[ $relative ];
 			$key      = md5( $relative );
 			++$checked;
 			$hash = hash_file( 'sha256', $path );

@@ -500,6 +500,8 @@ class SmartSite_Guardian_Admin {
 								<p class="description">
 									<?php esc_html_e( 'Disabled by default. When enabled and a scan runs, plugin/theme slugs and your WordPress core version (not your site URL, content or credentials) are sent to wpvulnerability.net. Plugin/theme versions are compared locally. The service can see the connecting server IP. Results are cached locally for 12 hours.', 'smartsite-guardian' ); ?>
 									<a href="https://www.wpvulnerability.com/" target="_blank" rel="noopener noreferrer"><?php esc_html_e( 'About WPVulnerability', 'smartsite-guardian' ); ?></a>
+									· <a href="https://www.wpvulnerability.com/privacy/" target="_blank" rel="noopener noreferrer"><?php esc_html_e( 'Privacy policy', 'smartsite-guardian' ); ?></a>
+									· <a href="https://www.robotstxt.es/legal/" target="_blank" rel="noopener noreferrer"><?php esc_html_e( 'Terms of use', 'smartsite-guardian' ); ?></a>
 								</p>
 							</td>
 						</tr>
