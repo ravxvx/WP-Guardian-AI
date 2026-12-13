@@ -15,7 +15,13 @@ Version: 1.1.1 · License: GPL-2.0-or-later · Requires WordPress 6.5+ and PHP 8
 - **Notifications:** optional daily/weekly WP-Cron scans and email when items need review.
 
 ## Install
-Download the ZIP from the latest GitHub Actions run (artifact `smartsite-guardian-<version>`) and upload it through **Plugins → Add New Plugin → Upload Plugin**, then open **SmartSite Guardian** in the admin menu.
+Install from WordPress.org: **Plugins → Add New Plugin**, search for "SmartSite Guardian", or see https://wordpress.org/plugins/smartsite-guardian/.
+
+## Releasing
+1. Bump `Version` and `SMARTSITE_GUARDIAN_VERSION` in `smartsite-guardian.php` and `Stable tag` in `readme.txt`, add a changelog entry, merge to `main`.
+2. Publish a GitHub release with the version as tag, or run **Actions → Deploy to WordPress.org → Run workflow** with the version.
+
+Changes to `readme.txt` or `.wordpress-org/` on `main` are pushed to WordPress.org automatically. Both workflows need the secrets `SVN_USERNAME`, `SVN_PASSWORD` and the variable `WPORG_LIVE=true`.
 
 ## Important limitations
 This is a diagnostic tool, not a malware scanner, firewall, penetration test or guarantee of security. See `readme.txt` for limitations and the external services the plugin uses.
