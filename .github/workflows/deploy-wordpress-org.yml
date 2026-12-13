@@ -1,0 +1,55 @@
+name: Deploy to WordPress.org
+
+# Runs when you publish a GitHub release (tag like 1.1.1 or v1.1.1),
+# or by hand: Actions -> "Deploy to WordPress.org" -> Run workflow -> enter the version.
+# Needs repository secrets SVN_USERNAME and SVN_PASSWORD (your wordpress.org SVN login)
+# and repository variable WPORG_LIVE = true.
+on:
+  release:
+    types: [published]
+  workflow_dispatch:
+    inputs:
+      version:
+        description: Plugin version to deploy (must match smartsite-guardian.php and readme.txt Stable tag)
+        required: true
+        default: 1.1.1
+
+jobs:
+  deploy:
+    if: vars.WPORG_LIVE == 'true'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Version from tag or manual input (v1.1.1 -> 1.1.1)
+        env:
+          INPUT_VERSION: ${{ inputs.version }}
+          TAG: ${{ github.event.release.tag_name }}
+        run: |
+          V="${INPUT_VERSION:-$TAG}"
+          echo "VERSION=${V#v}" >> "$GITHUB_ENV"
+
+      - name: Check that the version matches the plugin files
+        run: |
+          grep -Eq "^ \* Version:[[:space:]]+${VERSION}$" smartsite-guardian.php || { echo "Plugin header Version is not ${VERSION}"; exit 1; }
+          grep -q "'SMARTSITE_GUARDIAN_VERSION', '${VERSION}'" smartsite-guardian.php || { echo "SMARTSITE_GUARDIAN_VERSION is not ${VERSION}"; exit 1; }
+          grep -q "^Stable tag: ${VERSION}$" readme.txt || { echo "readme.txt Stable tag is not ${VERSION}"; exit 1; }
+
+      - name: Deploy to WordPress.org SVN
+        id: deploy
+        uses: 10up/action-wordpress-plugin-deploy@stable
+        with:
+          generate-zip: true
+        env:
+          # .wordpress-org/ (icons, banners, screenshots) goes to SVN /assets
+          ASSETS_DIR: .wordpress-org
+          SVN_USERNAME: ${{ secrets.SVN_USERNAME }}
+          SVN_PASSWORD: ${{ secrets.SVN_PASSWORD }}
+          SLUG: smartsite-guardian
+          VERSION: ${{ env.VERSION }}
+
+      - name: Attach the ZIP to the GitHub release
+        if: github.event_name == 'release'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release upload "${{ github.event.release.tag_name }}" "${{ steps.deploy.outputs.zip-path }}" --clobber
