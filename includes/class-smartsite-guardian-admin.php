@@ -39,6 +39,25 @@ class SmartSite_Guardian_Admin {
 		add_action( 'admin_post_smartsite_guardian_export_report', array( $this, 'export_report' ) );
 		add_action( 'admin_post_smartsite_guardian_save_settings', array( $this, 'save_settings' ) );
 		add_filter( 'plugin_action_links_' . plugin_basename( SMARTSITE_GUARDIAN_FILE ), array( $this, 'action_links' ) );
+		add_filter( 'admin_footer_text', array( $this, 'footer_credit' ) );
+	}
+
+	/**
+	 * Shows a "by SmartSite.ie" credit in the admin footer of this plugin's screens only.
+	 *
+	 * @param string $text Default footer text.
+	 * @return string
+	 */
+	public function footer_credit( $text ) {
+		$screen = function_exists( 'get_current_screen' ) ? get_current_screen() : null;
+		if ( ! $screen || false === strpos( (string) $screen->id, self::SLUG ) ) {
+			return $text;
+		}
+		return sprintf(
+			/* translators: %s: link to SmartSite.ie. */
+			esc_html__( 'SmartSite Guardian is made by %s.', 'smartsite-guardian' ),
+			'<a href="https://smartsite.ie/" target="_blank" rel="noopener">SmartSite.ie</a>'
+		);
 	}
 
 	/**
