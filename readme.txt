@@ -12,7 +12,7 @@ Security scanner and health check: vulnerability alerts, file change detection, 
 
 == Description ==
 
-SmartSite Guardian is a free WordPress security scanner and site health check. One click runs a security scan of your configuration, plugins and themes, checks for known vulnerabilities, detects changed core, plugin and theme files, verifies your SSL certificate and email DNS records (SPF, DKIM, DMARC), and gives you a security score with clear, step-by-step hardening recommendations.
+SmartSite Guardian is a free WordPress security scanner and site health check made by [SmartSite.ie](https://smartsite.ie/). One click runs a security scan of your configuration, plugins and themes, checks for known vulnerabilities, detects changed core, plugin and theme files, verifies your SSL certificate and email DNS records (SPF, DKIM, DMARC), and gives you a security score with clear, step-by-step hardening recommendations.
 
 Every check is read-only: the plugin never changes your site and never sends scan results anywhere. It is lightweight, has no external dashboard or account, and works on shared hosting.
 
@@ -63,6 +63,10 @@ No. Every check is read-only. Recommendations explain what you can change yourse
 
 It is a security scanner and health check. It flags suspicious code patterns in PHP files inside uploads and core, plugin or theme files that changed, which are common signs of a hacked site, but it does not remove malware and it is not a firewall. Use it together with backups and, if you need one, a firewall.
 
+= Who makes SmartSite Guardian? =
+
+SmartSite Guardian is made by [SmartSite.ie](https://smartsite.ie/). If you need hands-on help with the issues the scan finds, you can contact us there. The plugin works fully without any account or paid service.
+
 = Is my data sent to SmartSite? =
 
 No. Scan results are stored only in your own WordPress database.
@@ -86,6 +90,7 @@ Scheduled scans are always removed. Scan history, file hashes and settings are d
 == Changelog ==
 
 = 1.1.1 =
+* Admin footer credit and readme link to SmartSite.ie.
 * File baseline resolves every installed theme through its own registered theme root.
 * External services: links to the WPVulnerability terms of use, data license and privacy policy.
 
